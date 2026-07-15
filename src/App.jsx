@@ -35,6 +35,7 @@ const projects = [
 
 function App() {
   const [menu, setMenu] = useState(false)
+  const [showResume, setShowResume] = useState(false)
   const [role, setRole] = useState('Full-Stack Developer')
   const resume = `${import.meta.env.BASE_URL}Uday-Resume.pdf`
 
@@ -49,29 +50,27 @@ function App() {
 
   return <>
     <header>
-      <a className="logo" href="#home">&lt;UK /&gt;</a>
+      <a className="logo" href="#home">KARAVALLA UDAYKIRAN</a>
       <button className="menu" aria-label="Toggle menu" onClick={() => setMenu(!menu)}>☰</button>
       <nav className={menu ? 'open' : ''}>
-        {['About', 'Projects', 'Skills', 'Education', 'Contact'].map(x => <a key={x} onClick={() => setMenu(false)} href={`#${x.toLowerCase()}`}>{x}</a>)}
-        <a className="resume-nav" href={resume} target="_blank">Resume ↗</a>
+        {['About', 'Education', 'Projects', 'Skills', 'Contact'].map(x => <a key={x} onClick={() => setMenu(false)} href={`#${x.toLowerCase()}`}>{x}</a>)}
       </nav>
     </header>
 
     <main>
       <section className="hero" id="home">
         <div className="hero-inner fade">
-          <p className="hello">Hi, my name is</p>
-          <h1>KARAVALLA<br/>UDAYKIRAN.</h1>
+          <h1>KARAVALLA UDAYKIRAN</h1>
           <h2>I’m a <span>{role}</span><i>|</i></h2>
           <p className="intro">I build complete web products—from responsive React interfaces and Spring Boot APIs to PostgreSQL data, secure payments, Docker, and automated cloud deployment.</p>
-          <div className="actions"><a className="button solid" href="#projects">Explore my projects</a><a className="button" href={resume} target="_blank">View resume</a><a className="icon-link" href={GitHub} target="_blank" rel="noreferrer">GitHub <Arrow/></a></div>
+          <div className="actions"><button className="button solid" onClick={() => setShowResume(true)}>▣ View Full Resume</button><a className="button" href={resume} download>↓ Download Resume</a><a className="button" href={GitHub} target="_blank" rel="noreferrer">◉ GitHub</a><a className="button" href={LinkedIn} target="_blank" rel="noreferrer">in LinkedIn</a></div>
           <div className="status"><i/><span>Available for 2027 placement opportunities</span></div>
         </div>
         <div className="scroll">SCROLL TO EXPLORE <span>↓</span></div>
       </section>
 
       <section id="about" className="section fade">
-        <div className="section-title"><span>01.</span><h2>About Me</h2><i/></div>
+        <div className="section-title"><h2>About Me</h2><i/></div>
         <div className="about-grid">
           <div className="glass"><p>I’m a Computer Science and Engineering student specializing in Artificial Intelligence at <strong>Madanapalle Institute of Technology & Science</strong>.</p><p>I enjoy taking products from an initial idea to a deployed application. My strongest work combines frontend development, backend architecture, relational database design, authentication, payments, security, and delivery automation.</p></div>
           <div className="quick-card"><span>QUICK PROFILE</span><dl><div><dt>Location</dt><dd>Madanapalle, India</dd></div><div><dt>Degree</dt><dd>B.Tech CSE — AI</dd></div><div><dt>Graduation</dt><dd>2027</dd></div><div><dt>Focus</dt><dd>Full-Stack Engineering</dd></div></dl></div>
@@ -79,7 +78,7 @@ function App() {
       </section>
 
       <section id="projects" className="section projects-section">
-        <div className="section-title fade"><span>02.</span><h2>Things I’ve Built</h2><i/></div>
+        <div className="section-title fade"><h2>Projects</h2><i/></div>
         <div className="project-list">
           {projects.map((p, index) => <article className={`project fade ${p.featured ? 'featured' : ''}`} key={p.title}>
             <div className="project-top"><span>{p.label}</span><b>0{index + 1}</b></div>
@@ -92,7 +91,7 @@ function App() {
       </section>
 
       <section id="skills" className="section fade">
-        <div className="section-title"><span>03.</span><h2>Technical Skills</h2><i/></div>
+        <div className="section-title"><h2>Technical Skills</h2><i/></div>
         <div className="skill-grid">
           <div className="skill"><span>FRONTEND</span><h3>Interfaces</h3><p>React · TypeScript · JavaScript · HTML · CSS · Responsive Design</p></div>
           <div className="skill"><span>BACKEND</span><h3>Services</h3><p>Java · Spring Boot · Node.js · Express · Flask · REST APIs</p></div>
@@ -102,12 +101,13 @@ function App() {
       </section>
 
       <section id="education" className="section fade">
-        <div className="section-title"><span>04.</span><h2>Education</h2><i/></div>
+        <div className="section-title"><h2>Education</h2><i/></div>
         <div className="education-card"><div><span>2023 — 2027</span><h3>Bachelor of Technology</h3><p>Computer Science & Engineering — Artificial Intelligence</p></div><div><strong>Madanapalle Institute of Technology & Science</strong><p>Deemed to be University · Andhra Pradesh</p></div></div>
       </section>
 
-      <section id="contact" className="contact fade"><span>05. WHAT’S NEXT?</span><h2>Let’s build something<br/><em>that matters.</em></h2><p>I’m currently preparing for 2027 software engineering placements and open to full-stack development opportunities.</p><a className="button solid" href="mailto:udayshahid@gmail.com">Say hello</a><div className="contact-links"><a href={GitHub} target="_blank">GitHub ↗</a><a href={LinkedIn} target="_blank">LinkedIn ↗</a><a href={resume} target="_blank">Resume ↗</a></div></section>
+      <section id="contact" className="section fade"><div className="section-title"><h2>Contact</h2><i/></div><div className="contact-card"><p>Open to software engineering, full-stack development, and 2027 placement opportunities.</p><div><a href="mailto:udayshahid@gmail.com">✉ udayshahid@gmail.com</a><a href={LinkedIn} target="_blank">in LinkedIn Profile</a><a href={GitHub} target="_blank">◉ GitHub Profile</a></div></div></section>
     </main>
+    {showResume && <div className="resume-modal" role="dialog" aria-modal="true" aria-label="Resume viewer"><button className="close" onClick={() => setShowResume(false)}>×</button><div className="resume-window"><iframe title="Uday resume" src={resume}/><a className="button solid" href={resume} download>Download PDF</a></div></div>}
     <footer><span>&lt;UK /&gt;</span><p>Designed & built by Karavalla Udaykiran · 2026</p></footer>
   </>
 }
