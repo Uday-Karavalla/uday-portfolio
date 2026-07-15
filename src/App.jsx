@@ -58,16 +58,24 @@ function App() {
     <main id="main">
       <section className="hero" id="top">
         <div className="hero-copy reveal">
-          <p className="eyebrow"><i/> Hello, I’m Uday</p>
-          <h1>I build full-stack products that <em>work in the real world.</em></h1>
-          <p className="lede">Computer Science & AI student designing reliable applications across interfaces, APIs, databases, security, and deployment.</p>
+          <p className="eyebrow"><i/> Karavalla Udaykiran · Full-Stack Developer</p>
+          <h1>I build software that’s ready for the <em>real world.</em></h1>
+          <p className="lede">B.Tech CSE–AI student building production-style applications across React interfaces, Spring Boot APIs, PostgreSQL data, payments, security, and cloud delivery.</p>
           <div className="hero-actions"><a className="button primary" href="#work">Explore my work <Arrow /></a><a className="button text-link" href="https://github.com/Uday-Karavalla" target="_blank" rel="noreferrer"><Github /> GitHub</a></div>
         </div>
         <div className="hero-side reveal">
           <div className="orbit"><div className="monogram">UK</div><span className="orbit-dot one"/><span className="orbit-dot two"/><span className="orbit-label l1">Frontend</span><span className="orbit-label l2">Backend</span><span className="orbit-label l3">DevOps</span></div>
           <div className="availability"><i/><span><small>Currently</small>Open to 2027 placements</span></div>
         </div>
-        <div className="hero-meta"><span>Madanapalle, India</span><span>Full-Stack Development</span><span>Graduating 2027</span></div>
+        <div className="hero-meta"><span>Based in Madanapalle, India</span><span>React · Spring Boot · PostgreSQL</span><span>Available for 2027 placements</span></div>
+      </section>
+
+      <section className="recruiter-snapshot" aria-label="Recruiter snapshot">
+        <div className="snapshot-title"><span>Recruiter snapshot</span><p>The essentials, at a glance.</p></div>
+        <div><small>Target role</small><strong>Software Engineer<br/>Full-Stack Developer</strong></div>
+        <div><small>Flagship build</small><strong>AisleGo<br/>Multi-store marketplace</strong></div>
+        <div><small>Engineering range</small><strong>UI → API → Data<br/>CI/CD → Cloud</strong></div>
+        <div><small>Graduation</small><strong>B.Tech CSE–AI<br/>Expected 2027</strong></div>
       </section>
 
       <section className="about section" id="about">
